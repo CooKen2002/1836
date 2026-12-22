@@ -4,3 +4,6 @@ Thumbs.db
 __pycache__/
 .venv/
 .claude/settings.local.json
+
+# Tên, cách xưng hô và thông tin cá nhân của từng món quà
+private/
