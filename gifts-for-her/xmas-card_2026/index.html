@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Thiệp Giáng sinh thắp đèn</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:dark;--wine:#4a1230;--snow:#fbeef0;--ink:#3a0f26;--red:#b3203a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#35102f,#7c2647 45%,#e08a8c 78%);color:var(--snow);font:17px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:auto minmax(300px,1fr) auto;overflow:clip;position:relative}
+header{padding:clamp(24px,5vh,52px) 20px 0;text-align:center;position:relative;z-index:1}
+h1,h2{font:400 clamp(32px,8vw,50px)/1.1 'Yeseva One',Georgia,serif;margin:0;text-wrap:balance}
+header p{margin:10px 0 0}
+.scene{position:relative}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer{background:var(--snow);color:var(--ink);position:relative;z-index:1;padding:12px 20px 28px;text-align:center}
+footer p{max-width:34em;margin:0 auto;text-wrap:balance}
+#cap{font-size:18px}
+.blank{border-bottom:2px dashed currentColor;font-style:italic}
+button{font:600 17px 'Be Vietnam Pro',system-ui,sans-serif;min-height:48px;padding:0 26px;border:0;border-radius:24px;background:var(--red);color:#fff;cursor:pointer;margin-top:14px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.win,.door{cursor:pointer;outline:none}
+.door{pointer-events:none}.all .door{pointer-events:auto}
+.win:focus-visible .fr,.door:focus-visible .fr{stroke:#fff;stroke-width:5}
+.glow,.bulb,.beam{opacity:0;transition:opacity .7s}
+.on .glow,.all .bulb,.all .beam{opacity:1}
+.all .beam{opacity:.55}
+dialog{color:var(--ink);background:#fffafa;border:0;border-radius:4px;width:min(92vw,520px);max-height:88vh;padding:36px 28px 28px;box-shadow:0 20px 60px #2008}
+dialog::backdrop{background:#2a0a1fcc}
+dialog h2{font-size:32px;color:var(--red)}
+dialog p{margin:16px 0 0}
+.name{display:block;font:400 24px/1.3 'Yeseva One',Georgia,serif;color:var(--red)}
+#music{max-width:480px;margin:18px auto 0}
+#music p{font-size:14px;margin-bottom:6px}
+#music iframe{display:block;width:100%;height:166px;border:0}
+.sign{font:400 24px 'Yeseva One',Georgia,serif}
+[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="card">
+<header><h1>Giáng sinh an lành, <span data-t="ten"></span></h1><p id="hint">Chạm vào từng ô cửa sổ để thắp đèn.</p></header>
+<div class="scene">
+<svg viewBox="0 0 400 440" preserveAspectRatio="xMidYMax meet" aria-label="Ngôi nhà trong tuyết">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#ffb45e"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd089"/><stop offset="1" stop-color="#ffd089" stop-opacity="0"/></linearGradient>
+<path id="pine" d="M0-120C8-96 20-84 30-76 22-76 18-75 16-74 26-54 38-44 48-38 38-37 30-36 24-36 34-18 48-6 60 0H-60C-48-6-34-18-24-36-30-36-38-37-48-38-38-44-26-54-16-74-18-75-22-76-30-76-20-84-8-96 0-120Z"/></defs>
+<path fill="#a84462" d="M-1600 290C-1000 190-600 300-250 250S60 210 200 250 420 200 620 240 1200 200 2000 280V460H-1600Z"/>
+<g fill="#7a2a4c"><use href="#pine" x="20" y="318"/><use href="#pine" x="-90" y="312"/><use href="#pine" x="-250" y="318"/><use href="#pine" x="-420" y="316"/><use href="#pine" x="400" y="312"/><use href="#pine" x="500" y="320"/><use href="#pine" x="680" y="316"/></g>
+<path fill="#f0c3c9" d="M-1600 330C-900 270-400 330-60 306S320 296 480 312 1200 290 2000 330V460H-1600Z"/>
+<path fill="#fbeef0" d="M-1600 390C-800 350-300 392 0 372S330 360 460 374 1100 350 2000 390V470H-1600Z"/>
+<!-- nhà -->
+<path fill="#5b1a2c" d="M258 60h30v70h-30z"/><path fill="#fff" d="M253 50q20-9 40 0v14h-40z"/>
+<path fill="#a52a3f" d="M88 170 200 78l112 92v212H88z"/><path fill="#8a1f37" d="M262 129l50 41v212h-50z"/>
+<path fill="none" stroke="#7d1a30" stroke-width="1.5" d="M88 200H312M88 230H312M88 260H312M88 290H312M88 320H312M88 350H312"/>
+<path fill="#fff" d="M200 52 62 164q-8 10 2 17 9 5 17-2L200 84l119 95q8 7 17 2 10-7 2-17z"/><path fill="#ecc5cf" d="M200 84 81 179q-8 7-17 2 10 0 17-8L200 77l119 96q7 8 17 8-9 5-17-2z"/>
+<g id="wins"></g>
+<path class="beam" fill="url(#b)" d="M176 382h48l46 62H130z"/>
+<g class="door" id="door" role="button" tabindex="-1" aria-label="Mở cửa đọc thư"><path class="fr" fill="#3d1022" stroke="#fff" stroke-width="4" d="M174 384V306q26-24 52 0v78z"/><circle cx="200" cy="328" r="13" fill="none" stroke="#3f7a54" stroke-width="7"/><path fill="#ffd089" d="M200 338l-8 9 3-10zM200 338l8 9-3-10z"/><circle cx="217" cy="354" r="3" fill="#ffd089"/></g>
+<path fill="#fff" d="M160 382h80q6 0 6 6H154q0-6 6-6z"/>
+<!-- cây thông -->
+<g transform="translate(346 392) scale(1.12)"><ellipse cy="4" rx="58" ry="7" fill="#e2b6c1"/><path fill="#4b1a26" d="M-7-6H7V6H-7z"/><use href="#pine" y="-4" fill="#2f6349"/><path fill="#244e3b" d="M0-124C8-100 20-88 30-80 22-80 18-79 16-78 26-58 38-48 48-42 38-41 30-40 24-40 34-22 48-10 60-4H8C16-40 8-80 0-124Z"/><path fill="#fff" d="M0-124c5 14 11 22 17 29-10-2-24-2-33 0 6-7 11-15 16-29z"/><g id="bulbs"></g></g>
+</svg></div>
+<footer><p id="cap" aria-live="polite">Có bốn ô cửa, mỗi ô giữ một điều.</p><button id="open" hidden>Mở cửa đọc thư</button>
+<div id="music"><p>Nếu chưa nghe thấy nhạc, bấm nút phát ở đây.</p><iframe id="sc" title="Nhạc nền trên SoundCloud" allow="autoplay"></iframe></div></footer>
+<canvas id="snow" aria-hidden="true"></canvas>
+</main>
+<dialog id="letter" aria-labelledby="lt"><h2 id="lt">Gửi <span data-t="ten"></span>,</h2><div id="body"></div><p class="sign" data-t="ky"></p><button id="close">Gấp thư lại</button></dialog>
+<!-- Nội dung thật nằm trong private/info.js, git bỏ qua. Không có file đó thì thiệp hiện chỗ trống. -->
+<script src="private/info.js"></script>
+<script>
+{
+const MAU={
+ ten:'{ten_nguoi_nhan}',
+ ky:'{ten_nguoi_tang}',
+ cua:[
+  {ten:'{biet_danh_1}',loi:'{mot_ky_niem}'},
+  {ten:'{biet_danh_2}',loi:'{mot_dieu_luon_nho}'},
+  {ten:'{biet_danh_3}',loi:'{mot_loi_cam_on}'},
+  {ten:'{biet_danh_4}',loi:'{mot_dieu_muon_cung_lam}'}],
+ thu:['{loi_nhan_chinh}']
+};
+const NHAC='https://soundcloud.com/tranhuuthengoc/giang-sinh-nay-to-chi-mong-co-cau';
+const THIEP={...MAU,...window.THIEP};
+const $=i=>document.getElementById(i),card=$('card');
+const put=(el,s)=>{el.textContent='';s.split(/(\{.*?\})/).forEach(x=>{if(!x)return;if(x[0]=='{'){const e=document.createElement('span');e.className='blank';e.textContent=x.slice(1,-1);el.append(e)}else el.append(x)})};
+document.querySelectorAll('[data-t]').forEach(e=>put(e,THIEP[e.dataset.t]));
+THIEP.thu.forEach(t=>{const p=document.createElement('p');put(p,t);$('body').append(p)});
+$('wins').innerHTML=[[134,176],[210,176],[106,262],[238,262]].map(([x,y],i)=>`<g class="win" role="button" tabindex="0" aria-label="Ô cửa sổ ${i+1}" transform="translate(${x} ${y})"><path fill="transparent" d="M-6-8H62V74H-6z"/><path class="fr" fill="#3d1022" stroke="#fff" stroke-width="4" d="M0 0H56V62H0z"/><path class="glow" fill="url(#g)" d="M2 2H54V60H2z"/><path stroke="#fff" stroke-width="3" d="M28 0V62M0 31H56"/><path fill="#fff" d="M-6 60q34-9 68 0v7H-6z"/></g>`).join('');
+$('bulbs').innerHTML=[[-6,-88],[10,-72],[-18,-58],[4,-50],[28,-46],[-32,-24],[-8,-26],[16,-20],[40,-12],[-46,-8]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#a8596a"/><circle class="bulb" cx="${x}" cy="${y}" r="4.5" fill="${['#ffd98a','#ff8d94','#fff'][i%3]}"/>`).join('')+'<path class="bulb" fill="#ffd98a" d="M0-140l4 10 11 1-8 7 2 11-9-6-9 6 2-11-8-7 11-1z"/>';
+const press=(el,f)=>{el.addEventListener('click',f);el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}})};
+const cap=c=>{const n=document.createElement('span'),t=document.createElement('span');n.className='name';put(n,c.ten);put(t,c.loi);$('cap').replaceChildren(n,t)};
+// giữ sẵn chỗ cho lời nhắn dài nhất để ngôi nhà không nhảy khi chạm
+const reserve=()=>{const el=$('cap'),old=[...el.childNodes];el.style.minHeight='';let h=0;THIEP.cua.forEach(c=>{cap(c);h=Math.max(h,el.offsetHeight)});el.replaceChildren(...old);el.style.minHeight=h+'px'};
+reserve();document.fonts?.ready.then(reserve);addEventListener('resize',reserve);
+const wins=[...document.querySelectorAll('.win')];
+wins.forEach((w,i)=>press(w,()=>{
+ w.classList.add('on');cap(THIEP.cua[i]);playMusic();
+ const left=wins.filter(x=>!x.classList.contains('on')).length;
+ $('hint').textContent=left?`Còn ${left} ô cửa chưa sáng.`:'Nhà sáng đèn rồi. Chạm vào cửa để vào nhé.';
+ if(!left){card.classList.add('all');$('open').hidden=false;$('door').setAttribute('tabindex',0)}
+}));
+const open=()=>{if(card.classList.contains('all'))$('letter').showModal()};
+press($('door'),open);$('open').onclick=open;$('close').onclick=()=>$('letter').close();
+// nhạc: phát từ lần chạm đầu tiên, không tải được thì ẩn thanh nhạc
+let player,ready=false,wanted=false,started=false;
+const start=()=>{if(ready&&wanted&&!started){started=true;player.play()}};
+const playMusic=()=>{wanted=true;start()};
+const noMusic=()=>{$('music').hidden=true};
+$('sc').src='https://w.soundcloud.com/player/?url='+encodeURIComponent(NHAC)+'&auto_play=false&show_artwork=false&show_comments=false&hide_related=true&visual=false&color=%23b3203a';
+const api=document.createElement('script');api.src='https://w.soundcloud.com/player/api.js';api.onerror=noMusic;
+api.onload=()=>{const E=SC.Widget.Events;player=SC.Widget($('sc'));
+ const late=setTimeout(noMusic,15000);
+ player.bind(E.READY,()=>{clearTimeout(late);$('music').hidden=false;ready=true;start()});
+ player.bind(E.ERROR,noMusic)};
+document.head.append(api);
+// tuyết
+const c=$('snow'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fl=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,s:.03+Math.random()*.05,p:Math.random()*6}));
+let W=0,H=0,last=0;
+const draw=t=>{const d=Math.min((t-last)/1000,.05);last=t;x.clearRect(0,0,W,H);x.fillStyle='#fff';x.globalAlpha=.85;x.beginPath();
+ fl.forEach(f=>{f.y=(f.y+f.s*d)%1;const X=f.x*W+Math.sin(t/1800+f.p)*12,Y=f.y*H;x.moveTo(X+f.r,Y);x.arc(X,Y,f.r,0,7)});x.fill();if(!still)requestAnimationFrame(draw)};
+const size=new ResizeObserver(()=>{const k=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0);if(still)draw(0)});size.observe(c);
+if(!still)requestAnimationFrame(draw);
+}
+</script></body></html>
