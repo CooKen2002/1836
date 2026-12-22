@@ -39,6 +39,7 @@ Chỉ viết code khi Ken ra lệnh. Yêu cầu mơ hồ hoặc trái các quy t
 # Git
 
 - Bắt đầu ý tưởng mới thì luôn tạo nhánh `idea/<tên folder>`.
+- Không thao tác git trực tiếp lên `main` (nhánh mặc định). Thay đổi chỉ vào `main` bằng merge từ nhánh khác, và mỗi lần merge phải có Ken chấp thuận.
 - Không tự commit, push hay merge. Mỗi thao tác cần Ken chấp thuận rõ ràng, chấp thuận commit không có nghĩa là chấp thuận push hay merge.
 - Trước khi xin commit, cho Ken xem danh sách file và nội dung commit, và kiểm tra không có thông tin cá nhân.
 - Nội dung commit bằng tiếng Anh, một dòng ngắn gọn, rõ ràng. Không có dòng `Co-Authored-By` hay `Claude-Session`.
