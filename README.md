@@ -39,8 +39,6 @@ Ba phase của `/idea`:
 2. **Cách làm:** công nghệ, cách triển khai đơn giản nhất, logic code nếu có.
 3. **Làm rõ:** hỏi thêm nếu còn điểm mơ hồ.
 
-Khi món quà đã ổn hoặc đã tặng, `/qua-tang:hoan-thien <tên folder>` rà lại và cập nhật trạng thái.
-
 ## Riêng tư và git
 
 - Tên và cách xưng hô chỉ nằm trong `private/` của từng món quà. Git bỏ qua thư mục này, nên khi đổi máy cần tự chép sang.
@@ -55,7 +53,7 @@ Khi món quà đã ổn hoặc đã tặng, `/qua-tang:hoan-thien <tên folder>`
 ├── CLAUDE.md                    # quy tắc, Claude tự đọc mỗi phiên
 ├── .claude/
 │   ├── settings.json            # tắt dòng co-author trong commit
-│   └── skills/                  # idea, execute, deploy, qua-tang
+│   └── skills/                  # idea, execute, deploy
 └── gifts-for-her/
     ├── README.md                # danh sách quà và trạng thái
     ├── christmas-card_2026/     # ví dụ

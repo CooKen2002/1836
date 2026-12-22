@@ -20,8 +20,6 @@ Ken là developer AI dùng Python, đọc hiểu code tốt, ưu tiên hoàn thi
 
 Chỉ viết code khi Ken ra lệnh. Yêu cầu mơ hồ hoặc trái các quy tắc ở đây thì hỏi lại trước khi làm.
 
-`/qua-tang:hoan-thien <tên folder>` rà lại và chốt trạng thái món quà.
-
 # Cấu trúc
 
 - Mỗi món quà nằm ở `gifts-for-her/<tên-tiếng-anh>_<mã số>/`, ví dụ `christmas-card_2026`. Mã số là năm hoặc ngày tháng năm.
